@@ -1,0 +1,12 @@
+/* AI Signal's own page. Controls and colors come from Horizon's tab.css and
+   panels.css, which tools/editions.mjs copies in; this only lays them out. */
+body { height: auto; min-height: 100dvh; overflow: auto; background: radial-gradient(120vmax 50vmax at 78% -30vmax, #2b3a55, transparent) no-repeat, var(--base); }
+main { max-width: 66rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem 3.5rem; align-items: start; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.25rem; }
+header p { max-width: 38rem; font-size: 1.0625rem; line-height: 1.5; }
+h1 { font-size: 2.5rem; line-height: 1.1; font-weight: 600; font-stretch: 125%; letter-spacing: -.035em; }
+h2 { font-size: 1.375rem; font-weight: 600; font-stretch: 112%; letter-spacing: -.02em; margin-bottom: .75rem; }
+.try textarea { min-height: 13rem; resize: vertical; line-height: 1.55; } .try .act { display: flex; align-items: center; gap: 1rem; margin-top: .75rem; } .try .act span { flex: 1; } .try.over textarea { outline: 2px dashed rgb(var(--ink)); }
+.try .marked { max-height: none; }
+.how { grid-column: 1; max-width: 40rem; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; padding-top: 2rem; } header { align-items: flex-start; } h1 { font-size: 2rem; } }

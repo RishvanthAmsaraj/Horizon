@@ -1,53 +1,30 @@
 # Horizon AI Signal
 
-Detect AI-generated text on search results and web pages — a private, on-device heuristic.
+See which writing reads like it came from an AI, and which pictures say they did: on search results, on any page, or in something you paste or drop in. It works on your device and explains why.
 
-AI Signal is a "smell test" for AI-flavored writing. On Google, DuckDuckGo, and Brave it shows a badge on each search result with an estimated AI score, and can auto-hide high-scoring results. An optional Page Detector adds a floating score to article pages you visit.
+## What it does
 
-## Features
+- **Any page.** Click the toolbar button for a rating, the reasons, and highlighted sentences. The number shows on the button. Or right-click some selected text.
+- **Search results.** A small rating under results on Google, DuckDuckGo and Brave, and on Bing, Yahoo, Ecosia, Startpage, Kagi and Qwant if you allow those. A result only shows a few words, so it says something only when they're a clear giveaway, and otherwise offers to read the whole page.
+- **Documents.** Paste text, or drop in a Word, OpenDocument, text or web file. You see which sentences and which parts read most like AI, and can copy a short report.
+- **Pictures.** Right-click a picture, or drop one in. It reads the label AI tools put inside the file: Content Credentials, the news agencies' label, China's label, and settings Stable Diffusion tools leave behind.
+- **Every article, if you like.** A small pill you can drag anywhere.
+- **Your call.** Trust a site, mark it as AI, or stop rating it. Fade results above a rating you choose.
 
-- **SERP badges** — each search result gets an "AI: NN%" pill with a breakdown of why it scored that way.
-- **Sensitivity** — Low / Medium / High bend the score curve; the default is conservative on purpose.
-- **Auto-hide** — results scoring at or above a threshold collapse to a hover-to-expand line.
-- **Per-domain dismissal** — dismiss any domain once and it never shows a badge again.
-- **Page detector (optional)** — a floating score on article pages, opt-in and off by default.
-- **Safe Browsing (optional)** — if you add your own Google Safe Browsing API key, the page detector warns on flagged sites.
+## How good is it?
 
-## How it works
+Set to Balanced, it caught 88 in 100 AI-written articles and wrongly flagged fewer than 1 in 100 by people. At half a page it's 78 caught and 4 wrongly flagged. On the few words of a search result it catches only 24 in 100, which is why it offers to read the page. It's a hint, never proof. [All the numbers, and how it works](https://github.com/RishvanthAmsaraj/Horizon/blob/main/docs/AI-SIGNAL.md).
 
-Every score is a **heuristic estimate, not a verdict**. AI Signal weighs:
-
-- **Text patterns** — a curated lexicon of ~80 AI-isms ("delve into", "navigate the complexities", "in today's digital landscape"…), each capped so repetition can't max the score, plus sentence-length uniformity, "Firstly…Secondly…Finally" scaffolding, transition-word and em-dash density.
-- **Author / byline** — named humans pull the score down; self-disclosed "AI-generated" pulls it up.
-- **Domain signals** — URL shape and a curated list of human-edited publications.
-
-All analysis runs entirely on-device on the title and snippet already shown on the page. It never fetches article bodies, and nothing is uploaded anywhere.
-
-## Honest limitations
-
-- False positives: formal human prose (legal briefs, dense academic writing) can be flagged.
-- False negatives: lightly-edited AI text usually passes.
-- No detection of AI images, audio, or video.
-
-Treat it as a first-pass hint, never as proof.
-
-## Privacy
-
-Local-first. No accounts, no analytics, no tracking. Settings and dismissed domains live in `chrome.storage.sync`. The only network call is the optional Safe Browsing check, and only if you add your own API key.
+For pictures, finding no label proves nothing: most sites strip them.
 
 ## Install (development)
 
 1. Open `chrome://extensions`.
-2. Enable **Developer mode**.
+2. Turn on **Developer mode**.
 3. Click **Load unpacked** and select this folder.
 
-## Permissions
-
-- `storage` — save your settings and dismissed domains.
-- `scripting` — register the optional page detector only when you turn it on.
-- Optional host permission `<all_urls>` — only if you enable the page detector.
-- `safebrowsing.googleapis.com` — only if you add your own Safe Browsing API key.
+Most files here are copied from `../horizon-tab` by `node tools/editions.mjs`. Edit them there. `manifest.json`, `options.*`, this file and `PRIVACY.md` belong to this folder.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The typeface is a trimmed copy of GitHub's Mona Sans under the [SIL Open Font License](assets/horizon-sans-LICENSE.txt).

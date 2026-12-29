@@ -1,73 +1,39 @@
-/* AI Signal — options page logic. */
-const KEY = "aisignal";
-const SB_KEY = "aisignal_sb_key";
-const DEFAULTS = { aiSignal: false, aiSensitivity: "med", aiHideAbove: 0, aiPageDetector: false };
+/* AI Signal's page: try the detector, and change how it behaves. */
+(async () => {
+  "use strict";
+  const K = globalThis.HZKit, $ = (id) => document.getElementById(id), SB = "aisignal_sb_key";
+  const DEFAULTS = { aiSignal: false, aiSensitivity: "med", aiHideAbove: 0, aiPageDetector: false, aiFullPages: "off", aiMoreEngines: false };
+  let s = { ...DEFAULTS }, timer = 0;
+  const toast = (t, ms = 2600) => { $("toast").textContent = t; $("toast").classList.add("on"); clearTimeout(timer); timer = setTimeout(() => $("toast").classList.remove("on"), ms); };
+  const get = async () => { try { return await K.api.storage.sync.get(null); } catch { return {}; } };
+  const save = async (k, v) => { s[k] = v; draw(); try { await K.api.storage.sync.set({ [K.KEY]: { ...((await get())[K.KEY] || {}), [k]: v } }); } catch { toast("Couldn't save. Your browser's sync may be full."); } };
+  const engines = async () => { try { return await K.api.permissions.request({ origins: ["*://*.bing.com/*", "*://search.yahoo.com/*", "*://*.ecosia.org/*", "*://*.startpage.com/*", "*://kagi.com/*", "*://*.qwant.com/*"] }); } catch { return false; } };
+  const everySite = async () => { try { return await K.api.permissions.request({ origins: ["<all_urls>"] }); } catch { return false; } };
 
-let state = { ...DEFAULTS };
-const $ = (id) => document.getElementById(id);
-const saveNote = $("saved");
+  document.querySelector("#check [type=file]").accept = K.ACCEPT; const box = K.checker($("check"), { toast, strict: () => s.aiSensitivity });
 
-function flash() {
-  saveNote.classList.add("show");
-  clearTimeout(flash._t);
-  flash._t = setTimeout(() => saveNote.classList.remove("show"), 1200);
-}
-
-async function save(patch) {
-  Object.assign(state, patch);
-  try {
-    const cur = (await chrome.storage.sync.get([KEY]))[KEY] || {};
-    await chrome.storage.sync.set({ [KEY]: { ...cur, ...patch } });
-  } catch (e) { /* no-op */ }
-  flash();
-}
-
-function render() {
-  $("aiSignal").checked = state.aiSignal;
-  $("aiPageDetector").checked = state.aiPageDetector;
-  $("hideSlider").value = state.aiHideAbove || 0;
-  $("hideVal").textContent = state.aiHideAbove ? `≥ ${state.aiHideAbove}%` : "Off";
-  document.querySelectorAll("#sensitivity button").forEach((b) => {
-    b.classList.toggle("on", b.dataset.v === state.aiSensitivity);
-  });
-}
-
-$("aiSignal").addEventListener("change", (e) => save({ aiSignal: e.target.checked }));
-
-$("aiPageDetector").addEventListener("change", async (e) => {
-  if (e.target.checked) {
-    let granted = false;
-    try { granted = await chrome.permissions.request({ origins: ["<all_urls>"] }); } catch (err) { /* no-op */ }
-    if (!granted) { e.target.checked = false; return; }
+  function draw() {
+    document.querySelectorAll(".sw[data-k]").forEach((b) => b.setAttribute("aria-checked", !!s[b.dataset.k]));
+    document.querySelectorAll(".seg[data-k]").forEach((g) => { const b = [...g.children], i = Math.max(0, b.findIndex((x) => x.dataset.v === s[g.dataset.k])); g.style.setProperty("--i", i); b.forEach((x, n) => x.setAttribute("aria-checked", n === i)); });
+    $("fullrow").hidden = $("morerow").hidden = !s.aiSignal; $("fade").value = s.aiHideAbove; $("fade").style.setProperty("--at", (s.aiHideAbove / 95) * 100 + "%"); $("fadeOut").textContent = s.aiHideAbove || "Never";
+    AIScore.setCalibration(s.aiSensitivity); box.run();
   }
-  save({ aiPageDetector: e.target.checked });
-});
+  document.querySelectorAll(".sw[data-k]").forEach((b) => (b.onclick = async () => { const k = b.dataset.k, on = !s[k]; if ((k === "aiPageDetector" && on && !(await everySite())) || (k === "aiMoreEngines" && on && !(await engines()))) return toast("Not switched on, because permission wasn't given."); save(k, on); }));
+  document.querySelectorAll(".seg[data-k]").forEach((g) => (g.onclick = async (e) => { const v = e.target.closest("button")?.dataset.v; if (!v) return; if (g.dataset.k === "aiFullPages" && v !== "off" && !(await everySite())) return toast("Not switched on, because permission wasn't given."); save(g.dataset.k, v); }));
+  $("fade").oninput = (e) => { s.aiHideAbove = +e.target.value; draw(); }; $("fade").onchange = (e) => save("aiHideAbove", +e.target.value);
+  $("key").onchange = async () => { const v = $("key").value.trim(); try { if (v) await K.api.storage.sync.set({ [SB]: v }); else await K.api.storage.sync.remove(SB); toast(v ? "Key saved." : "Key removed."); } catch { toast("Couldn't save the key."); } };
 
-document.querySelectorAll("#sensitivity button").forEach((b) => {
-  b.addEventListener("click", () => save({ aiSensitivity: b.dataset.v }));
-});
+  /* ── Sites you've decided on, with a way back ── */
+  function sites() {
+    const m = K.allMarks(), rows = [...Object.entries(m.aiUserMarks).map(([h, v]) => [h, v === "human" ? "Trusted" : "Marked as AI"]), ...Object.keys(m.aiDismissed).map((h) => [h, "Not rated"])].sort();
+    $("sites").hidden = !rows.length; $("sites").innerHTML = `<div class="top"><span>Sites you've decided on</span></div><div class="srcs">${rows.map(([h, what]) => `<div class="one"><span class="nm">${K.esc(h)}</span><span>${what}</span><button type="button" class="btn quiet" data-h="${K.esc(h)}">Undo</button></div>`).join("")}</div>`;
+  }
+  $("sites").onclick = async (e) => { const h = e.target.closest("[data-h]")?.dataset.h; if (h) { await K.markSite(h, ""); sites(); } };
 
-$("hideSlider").addEventListener("input", (e) => {
-  const v = parseInt(e.target.value, 10) || 0;
-  $("hideVal").textContent = v ? `≥ ${v}%` : "Off";
-  save({ aiHideAbove: v });
-});
-
-$("sbKey").addEventListener("change", () => {
-  const v = $("sbKey").value.trim();
-  try {
-    if (v) chrome.storage.sync.set({ [SB_KEY]: v });
-    else chrome.storage.sync.remove(SB_KEY);
-  } catch (e) { /* no-op */ }
-  flash();
-});
-
-(async function init() {
-  try {
-    const r = await chrome.storage.sync.get([KEY, SB_KEY]);
-    state = { ...DEFAULTS, ...(r[KEY] || {}) };
-    const k = r[SB_KEY];
-    if (typeof k === "string") $("sbKey").value = k;
-  } catch (e) { /* fall through to defaults */ }
-  render();
+  /* ── Start ── */
+  $("how").innerHTML = "<h2>How it works</h2>" + K.HOW;
+  await K.settings(); const all = await get(); s = { ...DEFAULTS, ...(all[K.KEY] || {}) }; $("key").value = all[SB] || ""; draw(); sites();
+  K.onSettings(async () => { s = { ...DEFAULTS, ...((await get())[K.KEY] || {}) }; draw(); sites(); });
+  const at = location.hash.slice(1), kept = (await K.api.storage.session?.get("hzCheck").catch(() => ({})))?.hzCheck;
+  if (kept) { box.say(kept); K.api.storage.session.remove("hzCheck"); } if (at) $(at)?.scrollIntoView({ block: "start" }); if (at === "check") $("text").focus();
 })();

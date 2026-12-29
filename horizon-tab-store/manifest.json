@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Horizon Tab",
-  "version": "1.16.0",
-  "description": "A minimal, beautiful, customizable new tab page — your horizon, your way.",
+  "version": "3.3.0",
+  "description": "A private new tab page you can arrange any way you like: clock, weather, quick links, notes, voice typing and wallpapers.",
+  "minimum_chrome_version": "116",
   "chrome_url_overrides": {
     "newtab": "tab.html"
   },

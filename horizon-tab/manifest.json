@@ -1,32 +1,48 @@
 {
   "manifest_version": 3,
   "name": "Horizon Tab",
-  "version": "1.15.1",
-  "description": "A minimal, beautiful, customizable new tab page \u2014 your horizon, your way.",
+  "version": "3.3.0",
+  "description": "A new tab page you can arrange any way you like: search, AI chats, voice, weather and an on-device AI-writing detector.",
+  "minimum_chrome_version": "116",
   "chrome_url_overrides": {
     "newtab": "tab.html"
   },
+  "action": {
+    "default_title": "Check this page for AI writing",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
   "permissions": [
     "storage",
-    "scripting"
+    "scripting",
+    "activeTab",
+    "contextMenus",
+    "tts"
   ],
-  "optional_host_permissions": [
-    "<all_urls>",
-    "https://gemini.google.com/*",
-    "https://chat.deepseek.com/*",
-    "https://chatgpt.com/*",
-    "https://claude.ai/*",
-    "https://grok.com/*",
-    "https://www.perplexity.ai/*"
+  "optional_permissions": [
+    "topSites"
   ],
   "host_permissions": [
     "*://safebrowsing.googleapis.com/*",
     "https://api.open-meteo.com/*",
     "https://geocoding-api.open-meteo.com/*"
   ],
+  "optional_host_permissions": [
+    "<all_urls>",
+    "https://gemini.google.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://chat.deepseek.com/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://grok.com/*",
+    "https://duckduckgo.com/*"
+  ],
   "background": {
     "service_worker": "aiscan/background.js",
     "scripts": [
+      "aiscan/picture.js",
       "aiscan/background.js"
     ]
   },
@@ -39,6 +55,7 @@
       ],
       "js": [
         "aiscan/score.js",
+        "aiscan/kit.js",
         "aiscan/content.js"
       ],
       "css": [

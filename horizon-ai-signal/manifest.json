@@ -2,11 +2,14 @@
   "manifest_version": 3,
   "name": "Horizon AI Signal",
   "short_name": "AI Signal",
-  "version": "1.0.0",
-  "description": "Detect AI-generated text on search results and web pages — a private, on-device heuristic.",
+  "version": "3.3.0",
+  "description": "See which writing reads like AI, and which pictures say they are, on any page. Works on your device and explains why.",
+  "minimum_chrome_version": "116",
   "permissions": [
     "storage",
-    "scripting"
+    "scripting",
+    "activeTab",
+    "contextMenus"
   ],
   "optional_host_permissions": [
     "<all_urls>"
@@ -26,6 +29,7 @@
       ],
       "js": [
         "score.js",
+        "kit.js",
         "content.js"
       ],
       "css": [
@@ -39,7 +43,11 @@
     "open_in_tab": true
   },
   "action": {
-    "default_title": "AI Signal settings"
+    "default_title": "Check this page for AI writing",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
   },
   "icons": {
     "16": "icons/icon-16.png",

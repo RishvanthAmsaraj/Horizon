@@ -1,0 +1,167 @@
+CHROME WEB STORE SUBMISSION, VERSION 3.0.0
+================================================================
+Two updates: Horizon Tab and Horizon AI Signal. Upload each zip to its
+existing item, so people get it as an update.
+
+  dist/horizon-tab-store-3.0.0.zip     ->  Horizon Tab
+  dist/horizon-ai-signal-3.0.0.zip     ->  Horizon AI Signal
+  webstore/screenshots-3.0.0/          ->  screenshots, 1280x800
+
+Everything below is ready to paste.
+
+
+################################################################
+HORIZON TAB
+################################################################
+
+SHORT DESCRIPTION
+A private new tab page you can arrange any way you like: clock, weather, quick
+links, notes, voice typing and wallpapers.
+
+DETAILED DESCRIPTION
+Horizon Tab turns Chrome's new tab into a page of your own. Pick what shows,
+put it where you want, and give each piece its own look.
+
+* Made of pieces. Clock, date, greeting, search, links, weather, forecast,
+  calendar, world clock, notes, to-dos, countdown, focus timer and your own
+  words. Hold any of them to move, resize or hide it.
+
+* Each piece has its own look. Nothing behind it, blur, liquid glass or solid,
+  tinted any color, with the font you like. Or one look for the whole page.
+
+* Six ready layouts, and room to save your own.
+
+* Readable on anything. Horizon looks at your wallpaper and gives each piece
+  just enough behind it. Use a photo of your dog, a galaxy or a page of
+  newsprint.
+
+* Weather anywhere in the world, with the next hours and days, rain, UV and
+  air quality. It starts near you without asking for your location.
+
+* A search box that uses YOUR search engine. Horizon never changes it. Type an
+  address and it opens. Type a sum, "5 miles in km" or "time in Tokyo" and the
+  answer appears as you type.
+
+* Eight themes, six built-in wallpapers, or as many of your own pictures as
+  you like, changing every tab or every day.
+
+* Voice typing, on your device when Chrome can.
+
+Keyboard friendly: click the page and start typing to search, press ? for
+settings, and Esc to close things. Arranging works from the keyboard too.
+
+Privacy: no accounts, no analytics, no ads, no tracking. Open source.
+Weather data by Open-Meteo.com.
+
+SINGLE PURPOSE
+A customizable new tab page.
+
+PERMISSIONS (no new ones in this version)
+storage
+  Saves your page, settings and quick links, and syncs them through your own
+  Chrome Sync.
+search
+  Runs searches through the browser's own default search engine with the Chrome
+  Search API. The extension never changes or picks a search engine.
+Host access: api.open-meteo.com, geocoding-api.open-meteo.com
+  Gets the forecast, and looks up a place's position when you search for one.
+
+REMOTE CODE
+No.
+
+DATA USAGE
+The form means data sent to anyone, not only to you. The weather feature sends
+coordinates to Open-Meteo, so tick Location. Nothing else on the list is sent
+by the extension. Tick the three certification boxes.
+
+PRIVACY POLICY
+https://github.com/RishvanthAmsaraj/Horizon/blob/main/horizon-tab-store/PRIVACY.md
+
+SCREENSHOTS
+HorizonTab-1-home.png, HorizonTab-2-arrange.png, HorizonTab-3-dashboard.png,
+HorizonTab-4-forecast.png, HorizonTab-5-search.png
+
+IF A REVIEWER ASKS ABOUT SEARCH
+Searches run only through chrome.search on the user's own engine. The tiles are
+plain links to front pages. The package has no search addresses in it at all,
+and the script that builds it stops if one appears (tools/editions.mjs).
+
+IF A REVIEWER ASKS ABOUT THE MICROPHONE
+It's used only while the person is dictating, after Chrome's own permission
+question. Sound is never recorded or kept.
+
+IF A REVIEWER ASKS ABOUT LOCATION
+Until the person picks a place, the weather is for the main city of the
+computer's time zone, from a list inside the package. "Use my exact spot" goes
+through Chrome's own location question, and is rounded to about a kilometer.
+
+
+################################################################
+HORIZON AI SIGNAL
+################################################################
+
+SHORT DESCRIPTION
+See which writing reads like AI, and which pictures say they are, on any page.
+Works on your device and explains why.
+
+DETAILED DESCRIPTION
+AI Signal estimates how much a piece of writing reads like it came from an AI,
+and tells you why. It also reads the AI labels inside pictures.
+
+* On any page: click the toolbar button for a rating, the reasons, and
+  highlighted sentences. Or select some text and right-click.
+
+* Pictures: right-click one to read the label AI tools put inside the file.
+
+* Documents: paste text or drop in a Word file. See which parts read most like
+  AI, and copy a short report.
+
+* On search results: a small rating under results on Google, DuckDuckGo and
+  Brave, and six more engines if you allow them. When a result's few words
+  aren't enough to tell, it says so and offers to read the page.
+
+* Your call: trust a site, mark it as AI, or stop rating it.
+
+* Private: it runs on your device. What it reads is never sent anywhere.
+
+It's a hint, never proof. In testing it caught 88 in 100 AI-written articles
+and wrongly flagged fewer than 1 in 100 written by people. At half a page it
+caught 78 and wrongly flagged 4. Short or edited writing is much harder. For
+writing, it only works on English. Finding no label in a picture proves
+nothing, because most sites remove them.
+
+SINGLE PURPOSE
+Estimates whether something was made by AI.
+
+PERMISSIONS (no new ones in this version)
+storage
+  Saves your settings and the sites you've trusted or hidden.
+activeTab
+  Reads the page you're on, only when you click the toolbar button or the
+  right-click menu, to rate its writing or read a picture's label.
+contextMenus
+  Adds "Check this for AI writing" for selected text and "Check this picture
+  for an AI label" for pictures.
+scripting
+  Runs the detector on the page when you ask, or on every page if you turn that
+  on.
+Host access: safebrowsing.googleapis.com
+  Checks a site with Google Safe Browsing, only if you add your own key.
+Optional access to other sites
+  Asked for only when you turn on "Rate every article I open", "Read the page
+  behind a result", or ratings on more search engines.
+
+REMOTE CODE
+No.
+
+DATA USAGE
+The detector works on the device. With their own Safe Browsing key, a person can
+choose to send the names of sites they rate to Google, so tick Web history.
+Tick the three certification boxes.
+
+PRIVACY POLICY
+https://github.com/RishvanthAmsaraj/Horizon/blob/main/horizon-ai-signal/PRIVACY.md
+
+SCREENSHOTS
+AISignal-1-page.png, AISignal-2-check-text.png, AISignal-3-picture.png
+(the picture is Horizon's own drawn sunrise, saved with a sample label)
